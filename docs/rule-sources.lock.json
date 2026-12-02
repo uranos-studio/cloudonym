@@ -5,7 +5,7 @@
       "url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/azure-resource-manager/management/resource-name-rules.md",
       "publishedUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules",
       "commit": "4966c6cb088804bf367be4399949194a937c8cba",
-      "fetchedAt": "2026-11-02T19:26:36+09:00",
+      "fetchedAt": "2026-12-02T19:03:54+09:00",
       "marker": {
         "msDate": "08/05/2026"
       },
@@ -22,9 +22,9 @@
     },
     "gcp": {
       "url": "https://www.googleapis.com/discovery/v1/apis/compute/v1/rest",
-      "fetchedAt": "2026-11-02T19:26:36+09:00",
+      "fetchedAt": "2026-12-02T19:03:54+09:00",
       "marker": {
-        "revision": "20261026"
+        "revision": "20261106"
       },
       "counts": {
         "insertMethods": 95,
@@ -37,9 +37,9 @@
     },
     "gcpKms": {
       "url": "https://www.googleapis.com/discovery/v1/apis/cloudkms/v1/rest",
-      "fetchedAt": "2026-11-02T19:26:36+09:00",
+      "fetchedAt": "2026-12-02T19:03:54+09:00",
       "marker": {
-        "revision": "20261022"
+        "revision": "20261106"
       },
       "counts": {
         "createIdParams": 7
@@ -69,13 +69,13 @@
         "S3",
         "SecretsManager"
       ],
-      "fetchedAt": "2026-11-02T19:26:36+09:00",
+      "fetchedAt": "2026-12-02T19:03:54+09:00",
       "marker": null,
       "counts": {
-        "types": 304
+        "types": 311
       },
       "hashOf": "18개 네임스페이스(typeName 으로 고른다) 타입마다 createOnlyProperties · 쓰기 가능한 VpcId/SubnetId 유무(Name 태그 자리), 최상위 속성 중 minLength · maxLength · pattern 이 있는 것의 세 값, 정렬",
-      "sha256": "72f564f4e3e308a02771b680294c308f681b4ee1b004dac681ea025e5a347b17"
+      "sha256": "5da7e59f95c55b8b92d652d690262164056443579515329e7b4c9af4703b07f6"
     }
   }
 }
