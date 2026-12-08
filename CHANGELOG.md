@@ -2,6 +2,18 @@
 
 All notable changes to Cloudonym are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the engine version follows [Semantic Versioning](https://semver.org/). Every response also carries a **rules revision** (`YYYY-MM-DD.N`), which changes whenever the same input could produce a different name, verdict, suggestion or label. Decision numbers (`D45` …) refer to [docs/decisions.md](docs/decisions.md).
 
+## [0.2.3] - 2026-12-09
+
+Rules revision for this release: 2026-10-26.1. No naming rules changed.
+
+### Added
+
+- **Static `/health.txt` asset** — serves `ok` directly from Cloudflare Workers Static Assets without invoking the Worker for external health probes.
+
+### Changed
+
+- **Rule-source lock metadata** — refreshed AWS CloudFormation schema and Google Cloud discovery revision tokens after the monthly source check; all naming rules remain unchanged.
+
 ## [0.2.2] - 2026-11-14
 
 Rules revision for this release: 2026-10-26.1. New Google Cloud rules measured on the live API, because the official documents give no length or characters; AWS rules checked against the live API, and four of them narrowed where the server refused names the rules had accepted (D140).
