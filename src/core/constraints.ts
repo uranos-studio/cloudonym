@@ -7,13 +7,44 @@ import { lookup } from './dict';
 import { NO_INVISIBLE } from './invisible.mjs';
 import { GCP_RULES } from './rules/gcp';
 import { AWS_RULES } from './rules/aws';
-import { AZURE_RULES_TABLE } from './rules/azure';
+import { getAzureRules } from './rules/azure';
 
 export { AWS_NAME_TAG } from './rules/aws';
 export { WINDOWS_COMPUTER_NAME_DOC_URL, AZURE_RESERVED_DOC_URL } from './rules/azure';
 
-/** 키 순서 = GCP · AWS · Azure — 분할 전 한 표의 순서와 같다(rulesFor · 트리 · 기준선이 이 순서를 쓴다) */
-export const RULES: Record<string, ResourceRule> = { ...GCP_RULES, ...AWS_RULES, ...AZURE_RULES_TABLE };
+const ACTIVE_RULES: Record<string, ResourceRule> = { ...GCP_RULES, ...AWS_RULES };
+let allRulesCache: Record<string, ResourceRule> | undefined;
+function allRules(): Record<string, ResourceRule> {
+  return (allRulesCache ??= { ...ACTIVE_RULES, ...getAzureRules() });
+}
+
+/** 키 순서 = GCP · AWS · Azure — 분할 전 한 표의 순서와 같다(rulesFor · 트리 · 기준선이 이 순서를 쓴다).
+ *  꺼진 Azure 규칙은 azure.* 키 조회나 전체 열거 때만 지연 초기화한다(Worker CPU p99 ③) */
+export const RULES: Record<string, ResourceRule> = new Proxy({} as Record<string, ResourceRule>, {
+  get(target, prop, receiver) {
+    if (typeof prop === 'string') {
+      if (Object.hasOwn(ACTIVE_RULES, prop)) return ACTIVE_RULES[prop];
+      if (prop.startsWith('azure.')) {
+        const az = getAzureRules();
+        if (Object.hasOwn(az, prop)) return az[prop];
+      }
+    }
+    return Reflect.get(target, prop, receiver);
+  },
+  has(_target, prop) {
+    if (typeof prop !== 'string') return false;
+    if (Object.hasOwn(ACTIVE_RULES, prop)) return true;
+    return prop.startsWith('azure.') && Object.hasOwn(getAzureRules(), prop);
+  },
+  ownKeys() {
+    return Reflect.ownKeys(allRules());
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    if (typeof prop !== 'string') return undefined;
+    if (prop.startsWith('azure.')) return Object.getOwnPropertyDescriptor(getAzureRules(), prop);
+    return Object.getOwnPropertyDescriptor(ACTIVE_RULES, prop);
+  },
+});
 
 /** 태그 · 라벨의 키 · 값 길이 한도 (문서로 대조했다)
  *  Azure 스토리지 계정만 키 128 — 엔진의 태그 키는 고정 다섯(11자 이하)이라 적용하지 않는다 (docs/decisions.md) */
@@ -32,9 +63,16 @@ export const AWS_TAG_VALUE = new RegExp(String.raw`${NO_INVISIBLE}^[\p{L}\p{Z}\p
 export const AWS_TAG_VALUE_DOC_URL = LABEL_LIMITS_AWS_DOC;
 
 export function rulesFor(provider: Provider): ResourceRule[] {
-  return Object.values(RULES).filter((r) => r.provider === provider);
+  if (provider === 'gcp') return Object.values(GCP_RULES);
+  if (provider === 'aws') return Object.values(AWS_RULES);
+  if (provider === 'azure') return Object.values(getAzureRules());
+  return [];
 }
 
 export function getRule(provider: Provider, resourceType: string): ResourceRule | undefined {
-  return lookup(RULES, `${provider}.${resourceType}`);
+  const id = `${provider}.${resourceType}`;
+  if (provider === 'gcp') return lookup(GCP_RULES, id);
+  if (provider === 'aws') return lookup(AWS_RULES, id);
+  if (provider === 'azure') return lookup(getAzureRules(), id);
+  return undefined;
 }

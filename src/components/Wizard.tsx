@@ -398,7 +398,7 @@ export function Wizard({ provider = 'gcp', brokenLink = false }: { provider?: Wi
     }
     if (sel.kind === 'card') return <CardPanel plan={plan} service={sel.service} card={sel.card} result={results?.[0]?.result} edit={edit} onSelect={select} />;
     const pick = sel.ref.service === null ? plan.projectPicks[sel.ref.pick] : plan.services[sel.ref.service]?.picks[sel.ref.pick];
-    return pick ? <PickPanel pick={pick} at={sel.ref} errors={planErrors} edit={edit} provider={plan.provider} /> : null;
+    return pick ? <PickPanel pick={pick} at={sel.ref} errors={planErrors} edit={edit} provider={plan.provider} plan={plan} results={results?.map((r) => r.result)} /> : null;
   })();
 
   // 넓은 화면(≥1280)은 세 칸 · 태블릿(768–1279)은 목록 · 설정 두 칸 — 높이가 고정이고 칸마다 스크롤한다(무엇을 더해도 페이지가 길어지지 않는다).

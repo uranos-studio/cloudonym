@@ -3,13 +3,13 @@
 // 안의 입력칸은 tier · kind 로 key 하지 않는다(글자마다 다시 만들어지면 커서가 빠진다)
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, Copy, Info, Plus, Server, Trash2, X } from 'lucide-react';
-import { DEFAULT_ROLE, ENV_VALUES, MAX_CONTEXT_CHARS, parseProjectContext, type NameItem } from '../core/engine';
+import { DEFAULT_ROLE, ENV_VALUES, MAX_CONTEXT_CHARS, parseProjectContext, serviceNamespace, type NameItem, type ProjectResult } from '../core/engine';
 import { inputKind } from '../core/tree';
-import { allowedKinds } from '../core/catalog';
+import { allowedKinds, kindToken } from '../core/catalog';
 import { REGIONAL_LOCATION, locationsFor } from '../core/regions';
 import { MAX_COUNT, type Attachments } from '../core/selection';
 import { MAX_PICKS_PER_SERVICE, projectIdRuleOf, type Pick, type PlanError, type WizardPlan } from '../core/wizard/plan';
-import { MAX_DATA_DISKS } from '../core/wizard/attachments';
+import { attachmentRow, MAX_DATA_DISKS } from '../core/wizard/attachments';
 import { presetOf, type Preset } from '../core/wizard/presets';
 import type { CoreMessage, Env, Provider, ResourceRule } from '../core/types';
 import { RegionPicker } from './RegionPicker';
@@ -304,7 +304,38 @@ function PurposeChip({ preset, pressed, onClick }: { preset: Preset; pressed: bo
 }
 
 // ── ⑤ 선택지 · 서버 줄 ──
-export function PickPanel({ pick, at, errors, edit, provider = 'gcp' }: { pick: Pick; at: S.PickRef; errors: PlanError[]; edit: Edit; provider?: Provider }) {
+const DATA_DISK_SUFFIX_LEN = '-data-01'.length;
+
+/** 부모 VM 최종 이름 기준 데이터 디스크(-data-NN 8자) 남은 길이 (§3-4).
+ *  다중 환경에서는 모든 환경 중 가장 긴 부모(최소 여유 길이)를 쓴다. 어느 환경이든 부모가 미확정 · FAIL 이면 undefined */
+function diskLengthBudget(parents: readonly (NameItem | undefined)[], parentRuleId: string | undefined): { length: number; left: number; max: number } | undefined {
+  if (parents.length === 0 || !parentRuleId) return undefined;
+  const row = attachmentRow(parentRuleId, 'data');
+  const childRule = row ? RULES.get(row.child) : undefined;
+  if (!childRule) return undefined;
+  let longest = -1;
+  for (const p of parents) {
+    if (!p || !p.valid) return undefined;
+    if (p.name.length > longest) longest = p.name.length;
+  }
+  const max = childRule.maxLength;
+  return { length: longest, left: max - longest - DATA_DISK_SUFFIX_LEN, max };
+}
+
+/** 슬롯 하나의 부모 NameItem 을 결과 목록에서 찾는다(wizardSelection.rowNames 와 같은 키 조립) */
+function slotParentKeyPrefix(plan: WizardPlan | undefined, at: S.PickRef, pick: Pick, rule: ResourceRule, preset: Preset | undefined): string | undefined {
+  if (!plan) return undefined;
+  const tier = pick.tier || preset?.tier || undefined;
+  const kind = pick.kind === undefined ? preset?.kind : pick.kind;
+  const token = kind === undefined || kind === null ? null : kindToken(rule, kind);
+  const tok = typeof token === 'string' && token !== '' ? token : '-';
+  const head = at.service === null ? 'project/-' : `service/${serviceNamespace(plan.services[at.service]?.purpose ?? '')}`;
+  return `${head}/${rule.resourceType}/${tok}/${tier ?? '-'}`;
+}
+
+export function PickPanel({ pick, at, errors, edit, provider = 'gcp', plan, results }: {
+  pick: Pick; at: S.PickRef; errors: PlanError[]; edit: Edit; provider?: Provider; plan?: WizardPlan; results?: readonly ProjectResult[];
+}) {
   const path = S.pickPath(at);
   const preset: Preset | undefined = pick.preset === null ? undefined : presetOf(pick.preset, provider);
   const ruleId = S.effectiveRuleId(pick, provider);
@@ -408,15 +439,17 @@ export function PickPanel({ pick, at, errors, edit, provider = 'gcp' }: { pick: 
       {pick.preset === 'nat' && <p data-nat-hint className={HINT}>{en.ui.wizard_nat_hint}</p>}
 
       {counted && rule && (
-        <InstanceRows pick={pick} at={at} path={path} attachable={attachable} name={rule.displayName} errors={errors} edit={edit} />
+        <InstanceRows pick={pick} at={at} path={path} attachable={attachable} name={rule.displayName} errors={errors} edit={edit}
+          parentRuleId={ruleId} parentKeyPrefix={slotParentKeyPrefix(plan, at, pick, rule, preset)} results={results} />
       )}
     </div>
   );
 }
 
 /** 서버 줄 — VM(딸린 것을 받는 규칙)은 「Servers」 · 「Add server」, 나머지는 규칙 이름으로(「Add Subnet」 — D75) */
-function InstanceRows({ pick, at, path, attachable, name, errors, edit }: {
+function InstanceRows({ pick, at, path, attachable, name, errors, edit, parentRuleId, parentKeyPrefix, results }: {
   pick: Pick; at: S.PickRef; path: string; attachable: boolean; name: string; errors: PlanError[]; edit: Edit;
+  parentRuleId?: string; parentKeyPrefix?: string; results?: readonly ProjectResult[];
 }) {
   const slots = pick.instances ?? [];
   const single = S.singleSlot(pick);
@@ -447,7 +480,11 @@ function InstanceRows({ pick, at, path, attachable, name, errors, edit }: {
                   <ErrorList errors={rowErrors} />
                 </div>
               )}
-              {attachable && <AttachEditor attach={slot.attach} at={at} slot={k} path={sp} errors={errors} edit={edit} baseId={id} />}
+              {attachable && (
+                <AttachEditor attach={slot.attach} at={at} slot={k} path={sp} errors={errors} edit={edit} baseId={id}
+                  parentItems={results && parentKeyPrefix ? results.map((r) => r.items.find((i) => i.key === `${parentKeyPrefix}/${slot.seq}`)) : []}
+                  parentRuleId={parentRuleId} />
+              )}
             </li>
           );
         })}
@@ -468,13 +505,15 @@ function InstanceRows({ pick, at, path, attachable, name, errors, edit }: {
 }
 
 /** ⑥ 서버 줄마다 딸린 것 — 접힌 칸. 요약 줄은 이름 꼬리(boot · data-01 · ip · ipi)를 보인다 */
-function AttachEditor({ attach, at, slot, path, errors, edit, baseId }: {
+function AttachEditor({ attach, at, slot, path, errors, edit, baseId, parentItems, parentRuleId }: {
   attach: Attachments | undefined; at: S.PickRef; slot: number; path: string; errors: PlanError[]; edit: Edit; baseId: string;
+  parentItems?: readonly (NameItem | undefined)[]; parentRuleId?: string;
 }) {
   const a = attach ?? {};
   const data = a.data ?? [];
   const summary = [...(a.boot ? ['boot'] : []), ...data.map((d) => `data-${d}`), ...(a.ip ? ['ip'] : []), ...(a.ipi ? ['ipi'] : [])];
   const attachErrors = S.errorsUnder(errors, `${path}.attach`).filter((e) => !/\.data\[\d+\]$/.test(e.path ?? ''));
+  const budget = diskLengthBudget(parentItems ?? [], parentRuleId);
   const flag = (key: 'boot' | 'ip' | 'ipi', label: string, hint?: string) => (
     <label className="flex items-start gap-2 text-sm">
       <input type="checkbox" data-attach={key} checked={a[key] === true} onChange={(e) => edit((p) => S.setFlag(p, at, slot, key, e.target.checked))} className="mt-0.5 size-4 accent-indigo-600" />
@@ -491,6 +530,13 @@ function AttachEditor({ attach, at, slot, path, errors, edit, baseId }: {
         {flag('boot', en.ui.wizard_boot, en.ui.wizard_boot_hint)}
         <div className="space-y-1.5">
           <p className="text-sm font-medium">{en.ui.wizard_data_disks}</p>
+          {budget && (
+            <p data-disk-length-hint className={budget.left >= 0 ? HINT : ERR}>
+              {budget.left >= 0
+                ? fillUi(en, 'wizard_disk_length_hint', { length: budget.length, left: budget.left })
+                : fillUi(en, 'wizard_disk_length_over', { length: budget.length, over: -budget.left, max: budget.max })}
+            </p>
+          )}
           {data.length === 0 && <p className={HINT}>{en.ui.wizard_no_disks}</p>}
           <ul className="flex flex-wrap gap-2">
             {data.map((d, j) => {

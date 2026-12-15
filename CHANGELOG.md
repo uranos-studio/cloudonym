@@ -4,7 +4,7 @@ All notable changes to Cloudonym are recorded here. The format follows [Keep a C
 
 ## [0.2.3] - 2026-12-09
 
-Rules revision for this release: 2026-10-26.1. No naming rules changed.
+Rules revision for this release: 2026-12-15.1. No naming rules changed (engine source updated for lazy-loaded disabled Azure rules).
 
 ### Added
 

@@ -581,6 +581,8 @@ export const en: Catalog = {
     wizard_remove_disk: 'Remove disk {seq}',
     wizard_disk_number: 'Disk {n} number',
     wizard_no_disks: 'No data disks',
+    wizard_disk_length_hint: '{length} chars · {left} left for data disks',
+    wizard_disk_length_over: '{length} chars · {over} over the data disk limit (max {max})',
     wizard_attached_none: 'nothing named yet',
     wizard_ip: 'Reserve static external IP',
     wizard_ipi: 'Reserve static internal IP',

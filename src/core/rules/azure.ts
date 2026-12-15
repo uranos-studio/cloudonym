@@ -33,7 +33,8 @@ const AZURE_RESERVED_NOTE: CoreMessage = { code: 'note.azure_reserved', params: 
 const AZURE_RESERVED_AMBIGUOUS_NOTE: CoreMessage = { code: 'note.azure_reserved_ambiguous', params: { doc_url: AZURE_RESERVED_DOC_URL } };
 const WINDOWS_NO_ALL_DIGITS_NOTE: CoreMessage = { code: 'note.windows_no_all_digits', params: { doc_url: WINDOWS_COMPUTER_NAME_DOC_URL } };
 
-const AZURE_HAND_RULES: Record<string, ResourceRule> = {
+function buildAzureHandRules(): Record<string, ResourceRule> {
+  return {
   'azure.resource_group': {
     id: 'azure.resource_group', provider: 'azure', resourceType: 'resource_group',
     displayName: 'Resource Group', slug: 'rg', minLength: 1, maxLength: 90,
@@ -179,7 +180,8 @@ const AZURE_HAND_RULES: Record<string, ResourceRule> = {
     scope: 'azure:resource_group', entity: 'Microsoft.Compute/disks', category: 'compute', uniqueness: 'csp',
     docUrl: `${AZURE_RULES}#microsoftcompute`,
   },
-};
+  };
+}
 
 // ─── 들인 행 (D43) — rules/azure-intake.ts 의 행을 규칙으로 편다 ──────────────
 // 생성 꼴은 기존 두 꼴을 따른다: 구분자가 있으면 VM 꼴(순번 · region 선택), 없으면 storage 꼴.
@@ -216,10 +218,22 @@ function fromManualRow({ reserved, ...r }: AzureManualRule): ResourceRule {
   return { ...r, forbidden: merged, notes: [AZURE_RESERVED_NOTE, ...(r.notes ?? [])] };
 }
 
-/** 손으로 쓴 규칙 다음에 들인 행 — 표 순서.
+let azureRulesCache: Record<string, ResourceRule> | undefined;
+
+/** Azure 규칙 표가 이미 만들어졌는지 — 지연 초기화 시험용 */
+export function isAzureRulesLoaded(): boolean {
+  return azureRulesCache !== undefined;
+}
+
+/** 손으로 쓴 규칙 다음에 들인 행 — 표 순서. 꺼진 Azure 규칙은 첫 조회 때 한 번만 만든다(Worker CPU p99 ③).
  *  count 규칙 템플릿에는 seq 바로 앞에 용도 토큰 자리를 둔다 (D60) — 꺼진 CSP 라도 템플릿 꼴을 맞춘다. 빈 토큰이라 이름은 그대로다 */
-export const AZURE_RULES_TABLE: Record<string, ResourceRule> = Object.fromEntries(Object.entries({
-  ...AZURE_HAND_RULES,
-  ...Object.fromEntries(AZURE_INTAKE_ROWS.map((r) => [r.id, fromIntakeRow(r)])),
-  ...Object.fromEntries(AZURE_MANUAL_ROWS.map((r) => [r.id, fromManualRow(r)])),
-}).map(([id, r]) => [id, { ...r, template: withTier(r.template) }]));
+export function getAzureRules(): Record<string, ResourceRule> {
+  if (!azureRulesCache) {
+    azureRulesCache = Object.fromEntries(Object.entries({
+      ...buildAzureHandRules(),
+      ...Object.fromEntries(AZURE_INTAKE_ROWS.map((r) => [r.id, fromIntakeRow(r)])),
+      ...Object.fromEntries(AZURE_MANUAL_ROWS.map((r) => [r.id, fromManualRow(r)])),
+    }).map(([id, r]) => [id, { ...r, template: withTier(r.template) }]));
+  }
+  return azureRulesCache;
+}

@@ -1,6 +1,6 @@
 // 텔레메트리 — Axiom 이벤트 + KV 일자 카운터 (D16 · D17 · D56 · D99). 반드시 c.executionCtx.waitUntil() 안에서 부른다. 오류는 삼킨다
 import type { Bindings } from './env';
-import { RULES } from '../core/constraints';
+import { rulesFor } from '../core/constraints';
 import { ENABLED_PROVIDERS } from '../core/types';
 
 /** Hono Context 가 이 모양을 만족한다 — 시험은 평범한 객체를 넣는다 */
@@ -42,13 +42,15 @@ export const META_KEYS: Readonly<Record<string, readonly string[]>> = {
 
 /** 고른 규칙 id 칸 (D71) — 화면이 보낸 값은 믿지 않는다. 엔진의 규칙 표에 있는 id 만 남긴다 */
 const RULE_ID_KEYS: ReadonlySet<string> = new Set(['chip_rules', 'custom_rules']);
-/** 한 칸의 배열 길이 상한 — 규칙 수. 중복 없는 정상 값은 이것을 넘을 수 없다 */
-export const MAX_RULE_IDS = Object.keys(RULES).length;
-/** 배열이 아니거나 · 문자열 아닌 원소가 있거나 · 상한을 넘으면 undefined(칸째 버린다). 아니면 알려진 id 만 · 중복 없이 · 정렬해 돌려준다 */
+/** 켜진 CSP 의 규칙 id 집합 — 텔레메트리는 켜진 CSP 의 id 만 받고, 임의 "azure.*" 입력으로 꺼진 Azure 규칙을 초기화하지 않는다 */
+const ACTIVE_RULE_IDS: ReadonlySet<string> = new Set(ENABLED_PROVIDERS.flatMap((p) => rulesFor(p).map((r) => r.id)));
+/** 한 칸의 배열 길이 상한 — 켜진 CSP 규칙 수. 중복 없는 정상 값은 이것을 넘을 수 없다(기동 시 꺼진 Azure 규칙을 열거하지 않는다) */
+export const MAX_RULE_IDS = ACTIVE_RULE_IDS.size;
+/** 배열이 아니거나 · 문자열 아닌 원소가 있거나 · 상한을 넘으면 undefined(칸째 버린다). 아니면 켜진 CSP 의 알려진 id 만 · 중복 없이 · 정렬해 돌려준다 */
 export function ruleIdList(value: unknown): string[] | undefined {
   if (!Array.isArray(value) || value.length > MAX_RULE_IDS) return undefined;
   if (!value.every((v): v is string => typeof v === 'string')) return undefined;
-  return [...new Set(value.filter((id) => Object.hasOwn(RULES, id)))].sort();
+  return [...new Set(value.filter((id) => ACTIVE_RULE_IDS.has(id)))].sort();
 }
 
 /** 캠페인 출처 (D122) — 화면 쪽 campaign.ts 의 CAMPAIGN_SRC_PATTERN 과 같다(campaign-src.test). 화면 값을 믿지 않고 여기서 다시 거른다 */
