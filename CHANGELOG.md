@@ -2,9 +2,19 @@
 
 All notable changes to Cloudonym are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the engine version follows [Semantic Versioning](https://semver.org/). Every response also carries a **rules revision** (`YYYY-MM-DD.N`), which changes whenever the same input could produce a different name, verdict, suggestion or label. Decision numbers (`D45` …) refer to [docs/decisions.md](docs/decisions.md).
 
-## [0.2.3] - 2026-12-09
+## [0.2.4] - 2026-12-16
 
 Rules revision for this release: 2026-12-15.1. No naming rules changed (engine source updated for lazy-loaded disabled Azure rules).
+
+### Changed
+
+- **Faster cold start** — disabled Azure rules are initialised lazily, cutting Worker CPU time per request.
+- **Wizard disk-name hint** — the wizard shows how many characters remain for disk names.
+- **Rule-source lock metadata** — refreshed after the December manual source check; naming rules unchanged.
+
+## [0.2.3] - 2026-12-09
+
+Rules revision for this release: 2026-10-26.1. No naming rules changed.
 
 ### Added
 
