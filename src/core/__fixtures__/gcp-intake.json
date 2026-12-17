@@ -4,8 +4,8 @@
   "cloudkms": "https://www.googleapis.com/discovery/v1/apis/cloudkms/v1/rest"
  },
  "revisions": {
-  "computeRevision": "20261204",
-  "kmsRevision": "20261203"
+  "computeRevision": "20261210",
+  "kmsRevision": "20261210"
  },
  "license": "Fields quoted from Google API discovery documents for transcription tests.",
  "rows": [

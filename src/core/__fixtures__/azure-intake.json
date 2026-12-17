@@ -1,7 +1,7 @@
 {
  "source": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules",
- "commit": "4966c6cb088804bf367be4399949194a937c8cba",
- "msDate": "08/05/2026",
+ "commit": "145c541a15c8cee2d4059d437ce466a881c348e3",
+ "msDate": "12/07/2026",
  "license": "Rows quoted from Microsoft Learn (azure-docs, CC BY 4.0) for transcription tests.",
  "rows": [
   {
@@ -2633,6 +2633,14 @@
    "scope": "resource group",
    "length": "1-64",
    "characters": "Alphanumerics, underscores, parentheses, hyphens, and periods",
+   "judgement": "formal",
+   "anchor": "microsoftresources"
+  },
+  {
+   "entity": "Microsoft.Resources/deploymentStacks",
+   "scope": "resource group, subscription, or management group",
+   "length": "1-90",
+   "characters": "Alphanumerics, underscores, parentheses, hyphens, and periods<br><br>Can't end with period.",
    "judgement": "formal",
    "anchor": "microsoftresources"
   },
