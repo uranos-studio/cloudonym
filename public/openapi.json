@@ -1342,7 +1342,8 @@
               "gcp:certificate_map",
               "aws:scheduler_schedule_group",
               "aws:cognito_user_pool",
-              "aws:glue_database"
+              "aws:glue_database",
+              "azure:management/managementgroups"
             ],
             "description": "scope is the placement scope: the parent the resource is created in (a scope id such as azure:resource_group). It says where the name lives, not that the provider enforces uniqueness there; see uniqueness.",
             "example": "azure:resource_group"
@@ -2753,7 +2754,8 @@
               "gcp:certificate_map",
               "aws:scheduler_schedule_group",
               "aws:cognito_user_pool",
-              "aws:glue_database"
+              "aws:glue_database",
+              "azure:management/managementgroups"
             ],
             "description": "scope is the placement scope: the parent the resource is created in (a scope id such as azure:resource_group). It says where the name lives, not that the provider enforces uniqueness there; see uniqueness.",
             "example": "azure:resource_group"

@@ -542,7 +542,7 @@ function main(argv) {
   writeFileSync('src/core/__fixtures__/azure-intake.json', `${JSON.stringify(snapshot, null, 1)}\n`);
   const cases = Object.fromEntries(result.rules.map((r) => [r.id, r.cases]));
   writeFileSync('src/core/__fixtures__/rule-cases-azure-intake.json', `${JSON.stringify(cases, null, 1)}\n`);
-  // openapi.json 은 정적 파일이다 — NameItem.scope enum 을 전체 SCOPES(손 범위 포함)에 맞춘다. 방금 쓴 azure-intake.ts 를 다시 읽는다
+  // 방금 쓴 azure-intake.ts 를 다시 읽어 openapi.json 의 NameItem과 WizardItem 범위를 전체 SCOPES에 맞춘다
   const api = syncScopeEnum(JSON.parse(readFileSync('public/openapi.json', 'utf-8')), scopeIdsFromSources((f) => readFileSync(f, 'utf-8')));
   writeFileSync('public/openapi.json', `${JSON.stringify(api, null, 2)}\n`);
   const bySlug = result.rules.filter((r) => r.slugSource === 'caf').length;

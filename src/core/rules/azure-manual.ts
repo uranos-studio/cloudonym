@@ -43,11 +43,12 @@ function rule({ anchor, reserved = false, ...s }: Spec): AzureManualRule {
 }
 
 /** 부모 리소스 범위 — 표의 Scope 칸이 부모 리소스 이름인 행. 꼴은 생성기(rules/azure-intake.ts)와 같다 */
-export type AzureManualScopeId = 'azure:appconfiguration/configurationstores' | 'azure:elasticsan/elasticsans' | 'azure:machinelearningservices/workspaces' | 'azure:synapse/workspaces' | 'azure:web/sites';
+export type AzureManualScopeId = 'azure:appconfiguration/configurationstores' | 'azure:elasticsan/elasticsans' | 'azure:machinelearningservices/workspaces' | 'azure:management/managementgroups' | 'azure:synapse/workspaces' | 'azure:web/sites';
 export const AZURE_MANUAL_SCOPES: Record<AzureManualScopeId, ScopeDef> = {
   'azure:appconfiguration/configurationstores': { id: 'azure:appconfiguration/configurationstores', provider: 'azure', displayName: 'configurationStore', parent: 'azure:global', ruleId: 'azure.app_configuration_configuration_stores', docUrl: `${RULES_URL}#microsoftappconfiguration` },
   'azure:elasticsan/elasticsans': { id: 'azure:elasticsan/elasticsans', provider: 'azure', displayName: 'elastic san', parent: 'azure:global', ruleId: 'azure.elastic_san_elastic_sans', docUrl: `${RULES_URL}#microsoftelasticsan-preview` },
   'azure:machinelearningservices/workspaces': { id: 'azure:machinelearningservices/workspaces', provider: 'azure', displayName: 'workspace', parent: 'azure:resource_group', ruleId: 'azure.machine_learning_services_workspaces', docUrl: `${RULES_URL}#microsoftmachinelearningservices` },
+  'azure:management/managementgroups': { id: 'azure:management/managementgroups', provider: 'azure', displayName: 'Management group', parent: 'azure:tenant', ruleId: 'azure.management_managementgroups', docUrl: `${RULES_URL}#microsoftmanagement` },
   'azure:synapse/workspaces': { id: 'azure:synapse/workspaces', provider: 'azure', displayName: 'workspace', parent: 'azure:global', ruleId: 'azure.synapse_workspaces', docUrl: `${RULES_URL}#microsoftsynapse` },
   'azure:web/sites': { id: 'azure:web/sites', provider: 'azure', displayName: 'site', parent: 'azure:global', ruleId: 'azure.web_sites', docUrl: `${RULES_URL}#microsoftweb` },
 };
@@ -136,6 +137,11 @@ const RULES: AzureManualRule[] = [
   // ── Microsoft.Portal dashboards 3-160 "Alphanumerics and hyphens. To use restricted characters, add a tag named hidden-title …" ──
   rule({ id: 'azure.portal_dashboards', displayName: 'Portal dashboard', slug: 'das', minLength: 3, maxLength: 160, pattern: /^[A-Za-z0-9-]{3,160}$/,
     scope: 'azure:resource_group', entity: 'Microsoft.Portal/dashboards', category: 'management', anchor: 'microsoftportal' }),
+
+  // Microsoft.Resources deploymentStacks는 1~90자다. 영숫자 · 밑줄 · 소괄호 · 하이픈 · 마침표를 허용하며 마침표로 끝날 수 없다.
+  // budgets · locks와 같이 가장 넓은 범위를 택한다. 리소스 그룹 · 구독 · 관리 그룹 중 관리 그룹에 둔다.
+  rule({ id: 'azure.resources_deployment_stacks', displayName: 'Deployment stack', slug: 'ds', minLength: 1, maxLength: 90, pattern: /^[A-Za-z0-9_().-]*[A-Za-z0-9_()-]$/,
+    allowed: 'alnum-hyphen-underscore-period-paren', scope: 'azure:management/managementgroups', entity: 'Microsoft.Resources/deploymentStacks', category: 'management', anchor: 'microsoftresources' }),
 
   // ── Microsoft.Resources tagNames 1-512 "Can't use: `<>%&\?/` or control characters" (Scope 칸 resource) ──
   // REST 참조 Tags - Create Or Update "This operation allows adding a name to the list of predefined tag names for the given subscription. A tag name can have a maximum of 512 characters and is case-insensitive. Tag names cannot have the following prefixes which are reserved for Azure use: 'microsoft', 'azure', 'windows'."

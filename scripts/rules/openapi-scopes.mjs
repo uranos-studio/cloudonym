@@ -1,4 +1,4 @@
-// openapi.json NameItem.scope enum 을 전체 SCOPES(손 범위 + 들인 범위)에 맞춘다 — Azure · GCP 생성기가 함께 쓴다.
+// openapi.json 의 NameItem과 WizardItem 범위를 전체 SCOPES에 맞춘다 — Azure · GCP 생성기가 함께 쓴다.
 // SCOPES 는 TS 라 .mjs 에서 바로 들일 수 없다. 범위 정의 줄은 모두 `'<id>': { id: '<id>', …` 꼴이므로 그 줄을 소스에서 읽는다.
 // 등식 「소스에서 읽은 id = openapi enum」은 openapi-scopes.test.mjs 가, 「openapi enum = Object.keys(SCOPES)」는 src/api/openapi.test.ts 가 단언한다.
 
@@ -26,10 +26,13 @@ export function scopeIdsFromSources(read, files = SCOPE_SOURCES) {
   return ids;
 }
 
-/** enum 을 ids 에 맞춘다 — 남은 것은 순서를 지키고, 없어진 것은 빼고, 새 것은 뒤에 붙인다 */
+/** NameItem의 기존 순서를 지키고 새 범위를 뒤에 붙여 두 스키마에 같은 순서로 넣는다 */
 export function syncScopeEnum(api, ids) {
-  const scope = api.components.schemas.NameItem.properties.scope;
-  const kept = scope.enum.filter((x) => ids.includes(x));
-  scope.enum = [...kept, ...ids.filter((x) => !kept.includes(x))];
+  const { NameItem, WizardItem } = api.components.schemas;
+  const valid = new Set(ids);
+  const kept = NameItem.properties.scope.enum.filter((id) => valid.has(id));
+  const ordered = new Set([...kept, ...valid]);
+  NameItem.properties.scope.enum = [...ordered];
+  WizardItem.properties.scope.enum = [...ordered];
   return api;
 }

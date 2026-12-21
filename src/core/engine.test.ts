@@ -21,6 +21,12 @@ describe('generate', () => {
     const out = generate({ ...ctx, system: 'billing-trade' }, ['azure']);
     expect(out.azure?.storage_account).toMatchObject({ name: 'stbillingtradetradeprod', isTransformed: true });
   });
+  it('Azure 배포 스택 이름을 만들 때 마침표와 소괄호를 유지한다', () => {
+    const stack = getRule('azure', 'resources_deployment_stacks')!;
+    expect(generateItem({ ...ctx, system: 'app.v2(blue)' }, stack)).toMatchObject({
+      name: 'app.v2(blue)-trade-prod-ane3-ds-01', valid: true, isTransformed: false,
+    });
+  });
   it('정제 뒤 빈 필수 토큰은 valid:false 이고 이름을 만들지 않는다', () => {
     const out = generate({ ...ctx, system: '매매' }, ['azure']);
     expect(out.azure?.storage_account).toMatchObject({ valid: false, name: '', violations: [{ code: 'name.token_empty', field: 'system' }] });
@@ -110,6 +116,11 @@ describe('validateName', () => {
   });
   it('정제만으로 되면 그 값을 제안', () => {
     expect(validateName('azure', 'storage_account', 'st-web-prod')).toMatchObject({ valid: false, suggestedName: 'stwebprod' });
+  });
+  it('Azure 배포 스택 이름을 제안할 때 금지 문자만 지우고 마침표와 소괄호를 유지한다', () => {
+    expect(validateName('azure', 'resources_deployment_stacks', 'app.v2(blue)!')).toMatchObject({
+      valid: false, suggestedName: 'app.v2(blue)',
+    });
   });
   it('밑줄 규칙 (D72) — 하이픈 이름은 밑줄로 정제해 제안하고, 길이 초과는 밑줄 경계에서 앞 토큰부터 뗀다', () => {
     expect(validateName('gcp', 'bigquery_dataset', 'billing-shop-prod-bq')).toEqual({ valid: false, violations: [{ code: 'name.pattern_mismatch', params: { pattern: '^[A-Za-z0-9_]{1,1024}$' } }], suggestedName: 'billing_shop_prod_bq' });

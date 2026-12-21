@@ -2,6 +2,18 @@
 
 All notable changes to Cloudonym are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the engine version follows [Semantic Versioning](https://semver.org/). Every response also carries a **rules revision** (`YYYY-MM-DD.N`), which changes whenever the same input could produce a different name, verdict, suggestion or label. Decision numbers (`D45` …) refer to [docs/decisions.md](docs/decisions.md).
 
+## [Unreleased]
+
+Rules revision for this release: 2026-12-22.1.
+
+### Added
+
+- **Azure deployment stacks** — added a naming rule at management group scope. Azure rules remain disabled.
+
+### Fixed
+
+- **OpenAPI** — rule generators now keep the scope lists for `NameItem` and `WizardItem` in sync.
+
 ## [0.2.4] - 2026-12-16
 
 Rules revision for this release: 2026-12-15.1. No naming rules changed (engine source updated for lazy-loaded disabled Azure rules).

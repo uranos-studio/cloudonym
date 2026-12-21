@@ -292,6 +292,10 @@ Each rule below comes from the create operation of the service's API reference (
 - **Left over:** the 256-character Glue network connection cannot be deleted through the API (every delete call validates the name at 255); it has no cost. A Backup report plan of 256 characters stayed in "pending execution" for a while before it could be deleted.
 - **The generated names** for `acme · billing · api · prd · ap-northeast-2` are letters, digits and hyphens (underscores for the two Backup audit rules) inside each limit — the same character classes that were accepted above.
 
+## Azure deployment stacks (2026-12-21)
+
+[`azure.resources_deployment_stacks`](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules#microsoftresources) matches the documented length of 1–90 characters, allows letters, digits, underscores, parentheses, hyphens and periods, and rejects a final period. The engine uses the broadest of the three documented scopes (management group).
+
 ## Azure reserved words (added 2026-09-29)
 
 Source: https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-reserved-resource-name — "Resources with an accessible endpoint, such as a fully qualified domain name, can't use reserved words or trademarks in the name." The naming rules page (`resource-name-rules`) also says: "Resources with a public endpoint can't include reserved words or trademarks in the name." The ⑷ verdicts in the RULES table above were made before this document was consulted; for the rules listed below, this section supersedes ⑷.

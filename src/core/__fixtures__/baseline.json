@@ -6723,6 +6723,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "billing-trade-prod-krc-tag-01",
             "valid": true,
@@ -13527,6 +13536,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "billing-trade-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -20337,6 +20355,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "billing-trade-prod-krc-tag-01",
             "valid": true,
@@ -27141,6 +27168,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "billing-trade-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -33951,6 +33987,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "windows-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "windows-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "windows-trade-prod-krc-tag-01",
             "valid": false,
@@ -40755,6 +40800,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "google-trade-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "google-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "google-trade-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -47565,6 +47619,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "azure-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "azure-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "azure-trade-prod-krc-tag-01",
             "valid": false,
@@ -54369,6 +54432,15 @@
             "isTruncated": false,
             "isTransformed": true,
             "original": "매매-trade-prod-krc-das-01",
+            "violations": 1,
+            "steps": 1
+          },
+          "resources_deployment_stacks": {
+            "name": "",
+            "valid": false,
+            "isTruncated": false,
+            "isTransformed": true,
+            "original": "매매-trade-prod-krc-ds-01",
             "violations": 1,
             "steps": 1
           },
@@ -61179,6 +61251,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "paymentsettlement-reconciliation-dev-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "paymentsettlement-reconciliation-dev-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "paymentsettlement-reconciliation-dev-tag-01",
             "valid": true,
@@ -67983,6 +68064,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "a-long-longpurpose-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "a-long-longpurpose-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "a-long-longpurpose-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -74793,6 +74883,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "3tier-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "3tier-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "3tier-trade-prod-krc-tag-01",
             "valid": true,
@@ -81597,6 +81696,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "billing-trade-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -88407,6 +88515,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "billing-trade-prod-krc-tag-01",
             "valid": true,
@@ -95214,6 +95331,15 @@
             "violations": 0,
             "steps": 0
           },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
+            "violations": 0,
+            "steps": 0
+          },
           "resources_tag_names": {
             "name": "billing-trade-prod-krc-tag-01",
             "valid": true,
@@ -102018,6 +102144,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "billing-trade-prod-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-prod-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-prod-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -108849,6 +108984,15 @@
             "isTruncated": false,
             "isTransformed": false,
             "original": "billing-trade-uat-krc-das-01",
+            "violations": 0,
+            "steps": 0
+          },
+          "resources_deployment_stacks": {
+            "name": "billing-trade-uat-krc-ds-01",
+            "valid": true,
+            "isTruncated": false,
+            "isTransformed": false,
+            "original": "billing-trade-uat-krc-ds-01",
             "violations": 0,
             "steps": 0
           },
@@ -205102,6 +205246,114 @@
       },
       {
         "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "",
+        "known": true,
+        "valid": false,
+        "violations": 1,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "a",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "known": true,
+        "valid": false,
+        "violations": 1,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "192.168.0.1",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "ab--cd",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "1abc",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "abc-",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "ABC",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "St-Payments-Prd",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "st_payments.prd",
+        "known": true,
+        "valid": true,
+        "violations": 0,
+        "suggestedName": null
+      },
+      {
+        "provider": "azure",
+        "resourceType": "resources_deployment_stacks",
+        "name": "tk0-tk1-tk2-tk3-tk4-tk5-tk6-tk7-tk8-tk9-tk0-tk1-tk2-tk3-tk4-tk5-tk6-tk7-tk8-tk9-tk0-tk1-tk2-tk3-tk4",
+        "known": true,
+        "valid": false,
+        "violations": 1,
+        "suggestedName": "tk3-tk4-tk5-tk6-tk7-tk8-tk9-tk0-tk1-tk2-tk3-tk4-tk5-tk6-tk7-tk8-tk9-tk0-tk1-tk2-tk3-tk4"
+      },
+      {
+        "provider": "azure",
         "resourceType": "resources_deployments",
         "name": "",
         "known": true,
@@ -243711,6 +243963,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -244491,6 +244744,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -245265,6 +245519,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -246046,6 +246301,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -246786,6 +247042,7 @@
           "azure_mobile_network_attached_data_networks = \"windows-trade-prod-krc-adn-01\"",
           "azure_net_app_net_app_accounts_volumes = \"windows-trade-prod-krc-vol-01\"",
           "azure_portal_dashboards = \"windows-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"windows-trade-prod-krc-ds-01\"",
           "azure_synapse_workspaces_big_data_pools = \"bdpwindtrdprod\"",
           "azure_web_serverfarms = \"windows-trade-prod-krc-ser-01\"",
           "azure_web_sites_slots = \"windows-trade-prod-krc-slo-01\"",
@@ -247602,6 +247859,7 @@
           "azure_net_app_net_app_accounts_volumes = \"google-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"google-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"google-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"google-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"google-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"google-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"google-trade-prod-krc-wor-01\"",
@@ -248352,6 +248610,7 @@
           "azure_mobile_network_attached_data_networks = \"azure-trade-prod-krc-adn-01\"",
           "azure_net_app_net_app_accounts_volumes = \"azure-trade-prod-krc-vol-01\"",
           "azure_portal_dashboards = \"azure-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"azure-trade-prod-krc-ds-01\"",
           "azure_synapse_workspaces_big_data_pools = \"bdpazuretrdprod\"",
           "azure_synapse_workspaces_sql_pools = \"spazuretradeprod\"",
           "azure_web_serverfarms = \"azure-trade-prod-krc-ser-01\"",
@@ -249179,6 +249438,7 @@
           "# INVALID: azure_net_app_net_app_accounts_volumes",
           "# INVALID: azure_network_trafficmanagerprofiles",
           "# INVALID: azure_portal_dashboards",
+          "# INVALID: azure_resources_deployment_stacks",
           "# INVALID: azure_resources_tag_names",
           "# INVALID: azure_service_bus_namespaces",
           "# INVALID: azure_synapse_workspaces",
@@ -249948,6 +250208,7 @@
           "azure_net_app_net_app_accounts_volumes = \"paymentsettlement-reconciliation-dev-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"paymentsettlement-reconciliation-dev-tra-01\"",
           "azure_portal_dashboards = \"paymentsettlement-reconciliation-dev-das-01\"",
+          "azure_resources_deployment_stacks = \"paymentsettlement-reconciliation-dev-ds-01\"",
           "azure_resources_tag_names = \"paymentsettlement-reconciliation-dev-tag-01\"",
           "azure_service_bus_namespaces = \"paymentsettlement-reconciliation-dev-nam-01\"",
           "azure_synapse_workspaces = \"paymentsettlement-reconciliation-dev-wor-01\"",
@@ -250723,6 +250984,7 @@
           "azure_net_app_net_app_accounts_volumes = \"a-long-longpurpose-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"a-long-longpurpose-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"a-long-longpurpose-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"a-long-longpurpose-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"a-long-longpurpose-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"a-long-longpurpose-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"a-long-longpurpose-prod-krc-wor-01\"",
@@ -251320,6 +251582,7 @@
           "azure_net_app_net_app_accounts_volumes = \"3tier-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"3tier-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"3tier-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"3tier-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"3tier-trade-prod-krc-tag-01\"",
           "azure_synapse_workspaces = \"3tier-trade-prod-krc-wor-01\"",
           "azure_synapse_workspaces_big_data_pools = \"bdp3tiertrdprod\"",
@@ -252280,6 +252543,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -253049,6 +253313,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -253820,6 +254085,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -254601,6 +254867,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-prod-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-prod-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-prod-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-prod-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-prod-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-prod-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-prod-krc-wor-01\"",
@@ -255383,6 +255650,7 @@
           "azure_net_app_net_app_accounts_volumes = \"billing-trade-uat-krc-vol-01\"",
           "azure_network_trafficmanagerprofiles = \"billing-trade-uat-krc-tra-01\"",
           "azure_portal_dashboards = \"billing-trade-uat-krc-das-01\"",
+          "azure_resources_deployment_stacks = \"billing-trade-uat-krc-ds-01\"",
           "azure_resources_tag_names = \"billing-trade-uat-krc-tag-01\"",
           "azure_service_bus_namespaces = \"billing-trade-uat-krc-nam-01\"",
           "azure_synapse_workspaces = \"billing-trade-uat-krc-wor-01\"",

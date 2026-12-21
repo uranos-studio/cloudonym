@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { rulesFor } from './constraints';
 import { SCOPES } from './scopes';
+import { scopePath } from './tree';
+import { AZURE_MANUAL_ROWS } from './rules/azure-manual';
 import { AZURE_INTAKE_CHARS, AZURE_INTAKE_ROWS } from './rules/azure-intake';
 
 interface SourceRow { entity: string; scope: string; length: string; characters: string; judgement: string; anchor: string }
@@ -42,6 +44,34 @@ describe('들인 Azure 행 — 원문 스냅샷과 대조', () => {
     }
     expect(lost).toEqual([]);
     expect(both).toEqual([]);
+  });
+
+  it('deploymentStacks 손 규칙은 세 범위 중 가장 넓은 관리 그룹에 둔다', () => {
+    const src = SNAP.rows.find((row) => row.entity === 'Microsoft.Resources/deploymentStacks')!;
+    const parent = SNAP.rows.find((row) => row.entity === 'Microsoft.Management/managementgroups')!;
+    expect(parent).toMatchObject({ scope: 'tenant', anchor: 'microsoftmanagement' });
+    expect(src.scope).toBe('resource group, subscription, or management group');
+    expect(src.length).toBe('1-90');
+    expect(src.characters).toBe("Alphanumerics, underscores, parentheses, hyphens, and periods<br><br>Can't end with period.");
+    expect(src.anchor).toBe('microsoftresources');
+    const isStack = (r: { entity: string }) => key(r.entity) === key(src.entity);
+    const matches = rules.filter(isStack);
+    expect(matches).toHaveLength(1);
+    const rule = matches[0]!;
+    expect(rule.id).toBe('azure.resources_deployment_stacks');
+    expect(AZURE_MANUAL_ROWS.filter(isStack).map((r) => r.id)).toEqual([rule.id]);
+    expect(AZURE_INTAKE_ROWS.filter(isStack)).toHaveLength(0);
+    expect(heldKeys.has(key(src.entity))).toBe(false);
+    expect([rule.minLength, rule.maxLength]).toEqual(src.length.split('-').map(Number));
+    expect(rule.docUrl).toBe(`${AZURE_RULES}#${src.anchor}`);
+    expect(scopePath(rule).map((s) => s.id)).toEqual(['azure:global', 'azure:tenant', 'azure:management/managementgroups']);
+    expect(SCOPES[rule.scope]).toMatchObject({
+      parent: 'azure:tenant', ruleId: 'azure.management_managementgroups', docUrl: `${AZURE_RULES}#${parent.anchor}`,
+    });
+  });
+
+  it.each(['Microsoft.Consumption/budgets', 'Microsoft.Authorization/locks'])('%s는 구독 범위에 한 번만 등록된다', (entity) => {
+    expect(rules.filter((r) => key(r.entity) === key(entity)).map((r) => r.scope)).toEqual(['azure:subscription']);
   });
 
   it('보류에 정형 행이 남으면 사유가 범위 · 이름 길이다 — 문자 규칙 해석 실패로 빠진 정형 행이 없다', () => {
