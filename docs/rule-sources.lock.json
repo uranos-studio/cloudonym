@@ -5,7 +5,7 @@
       "url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/azure-resource-manager/management/resource-name-rules.md",
       "publishedUrl": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules",
       "commit": "145c541a15c8cee2d4059d437ce466a881c348e3",
-      "fetchedAt": "2026-12-17T11:14:09+09:00",
+      "fetchedAt": "2026-12-24T14:58:39+09:00",
       "marker": {
         "msDate": "12/07/2026"
       },
@@ -22,7 +22,7 @@
     },
     "gcp": {
       "url": "https://www.googleapis.com/discovery/v1/apis/compute/v1/rest",
-      "fetchedAt": "2026-12-17T11:14:09+09:00",
+      "fetchedAt": "2026-12-24T14:58:39+09:00",
       "marker": {
         "revision": "20261210"
       },
@@ -37,7 +37,7 @@
     },
     "gcpKms": {
       "url": "https://www.googleapis.com/discovery/v1/apis/cloudkms/v1/rest",
-      "fetchedAt": "2026-12-17T11:14:09+09:00",
+      "fetchedAt": "2026-12-24T14:58:39+09:00",
       "marker": {
         "revision": "20261210"
       },
@@ -69,13 +69,13 @@
         "S3",
         "SecretsManager"
       ],
-      "fetchedAt": "2026-12-17T11:14:09+09:00",
+      "fetchedAt": "2026-12-24T14:58:39+09:00",
       "marker": null,
       "counts": {
-        "types": 312
+        "types": 314
       },
       "hashOf": "18개 네임스페이스(typeName 으로 고른다) 타입마다 createOnlyProperties · 쓰기 가능한 VpcId/SubnetId 유무(Name 태그 자리), 최상위 속성 중 minLength · maxLength · pattern 이 있는 것의 세 값, 정렬",
-      "sha256": "c91ccacad5d8a1089a1c0a9f6d46057b3533d6384d2bab932349b04bc84ef24d"
+      "sha256": "3d5081892be0e495faa3bbac89f591bbbb2ffb9bc08c4aeacac5f5f950014b01"
     }
   }
 }

@@ -10,6 +10,10 @@ Rules revision for this release: 2026-12-22.1.
 
 - **Azure deployment stacks** — added a naming rule at management group scope. Azure rules remain disabled.
 
+### Changed
+
+- **Rule-source lock metadata** — refreshed after AWS CloudFormation added two IAM resource types (312 to 314); no naming rules changed for this update.
+
 ### Fixed
 
 - **OpenAPI** — rule generators now keep the scope lists for `NameItem` and `WizardItem` in sync.
